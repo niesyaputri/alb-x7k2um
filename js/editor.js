@@ -174,7 +174,7 @@ export async function openEditor(root, albumId, startIdx, onExit) {
     if (i < 0 || i >= pages.length) return;
     await flush();
     ci = i; page = pages[ci]; sel = null; crop = false; undo = []; redo = []; syncUR();
-    await prepare(page, SIDE); bgKey = ''; $('#pgl', root).textContent = `Hal. ${ci + 1}/${pages.length}`;
+    await prepare(page, SIDE); bgKey = ''; $('#pgl', root).textContent = `Halaman ${ci + 1}/${pages.length}`;
     draw(); renderCtx(); renderPanel();
   }
   async function addPage() {
@@ -396,14 +396,14 @@ export async function openEditor(root, albumId, startIdx, onExit) {
     });
   }
   function addText(kind, extra = {}) {
-    chg(() => {
+    return chg(() => {
       const th = theme();
       const presets = { judul: { text: 'Judul', fs: W * 0.075, y: H * 0.12 }, ket: { text: 'Keterangan', fs: W * 0.042, y: H * 0.5 } };
       const p = presets[kind] || presets.ket;
       const k = page.els.filter((e) => e.t === 'text' && e.role !== 'title').length;
       const n = { id: db.uid(), t: 'text', x: W / 2, y: Math.min(H * 0.9, p.y + (kind === 'judul' ? 0 : k * p.fs * 1.7)), w: 100, h: 50, r: 0, text: p.text, fs: Math.round(p.fs), font: th.font, c: th.tc, lab: 'none', ...extra };
       fitText(n, { settings }); page.els.push(n); sel = n.id;
-    });
+    }).then(renderPanelIf);
   }
   async function addAutoDate() { addText('ket', { auto: { k: 'date', d: dateForSel() }, text: '' }); }
   async function addAutoAge() {
@@ -616,7 +616,7 @@ export async function openEditor(root, albumId, startIdx, onExit) {
   const ro = new ResizeObserver(() => fit()); ro.observe(stage);
   window.addEventListener('resize', fit);
   await prepare(page, SIDE);
-  $('#pgl', root).textContent = `Hal. ${ci + 1}/${pages.length}`;
+  $('#pgl', root).textContent = `Halaman ${ci + 1}/${pages.length}`;
   syncUR(); renderCtx(); fit();
   if (!pages.some((p) => (p.els || []).some((e) => e.img))) { tool = 'foto'; renderPanel(); }
   return { flush };

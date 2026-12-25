@@ -53,11 +53,15 @@ function readAscii(v, base, e, little) {
   return s;
 }
 
+let wantTime = false;
+// Tanggal dan jam: 'YYYY-MM-DDTHH:MM:SS' (untuk mengurutkan foto di hari yang sama)
+export async function readExifDateTime(file) { wantTime = true; try { return await readExifDate(file); } finally { wantTime = false; } }
 function parseDate(s) {
   if (!s) return null;
-  const m = /^(\d{4}):(\d{2}):(\d{2})/.exec(s);
+  const m = /^(\d{4}):(\d{2}):(\d{2})(?:[ T](\d{2}):(\d{2}):?(\d{2})?)?/.exec(s);
   if (!m) return null;
   const y = +m[1], mo = +m[2], d = +m[3];
   if (!y || !mo || !d) return null;
+  if (wantTime && m[4]) return `${m[1]}-${m[2]}-${m[3]}T${m[4]}:${m[5]}:${m[6] || '00'}`;
   return `${m[1]}-${m[2]}-${m[3]}`;
 }

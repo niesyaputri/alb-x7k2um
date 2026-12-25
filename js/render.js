@@ -119,7 +119,7 @@ export function resolveText(el, o) {
     if (a.k === 'date') return fmtDate(a.d);
     if (a.k === 'age') {
       const ch = ((o && o.settings && o.settings.children) || []).find((c) => c.id === a.child);
-      return ch ? `${ch.name} · ${fmtAge(ch.birth, a.d)}` : 'Pilih anak di Profil';
+      return ch ? `${ch.name} · ${fmtAge(ch.birth, a.d)}` : 'Pilih anak di tab Anak';
     }
   }
   return el.text || '';
@@ -355,8 +355,78 @@ function drawPaper(ctx, el, o) {
         ctx.beginPath(); ctx.moveTo(0, 0); ctx.quadraticCurveTo(L * 0.5, -L * 0.34, L, 0); ctx.quadraticCurveTo(L * 0.5, L * 0.34, 0, 0); ctx.fill(); ctx.restore();
       }
     }
+  } else if (el.v === 'bubble') {
+    ctx.save(); ctx.shadowColor = 'rgba(60,30,40,.22)'; ctx.shadowBlur = 6 * s; ctx.shadowOffsetY = 2 * s; ctx.fillStyle = el.c;
+    const bh = h * 0.78, r = bh * 0.42;
+    roundRect(ctx, -w / 2, -h / 2, w, bh, r); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(-w * 0.22, -h / 2 + bh - 2); ctx.lineTo(-w * 0.3, h / 2); ctx.lineTo(-w * 0.06, -h / 2 + bh - 2); ctx.closePath(); ctx.fill(); ctx.restore();
+    paperText(ctx, el, bh * 0.34, w * 0.84, -h / 2 + bh / 2);
+  } else if (el.v === 'cloud') {
+    ctx.save(); ctx.shadowColor = 'rgba(60,30,40,.2)'; ctx.shadowBlur = 6 * s; ctx.shadowOffsetY = 2 * s; ctx.fillStyle = el.c;
+    ctx.beginPath();
+    const bumps = [[-0.3, 0.05, 0.26], [-0.08, -0.12, 0.3], [0.2, -0.04, 0.27], [0.36, 0.12, 0.17], [-0.42, 0.18, 0.15], [0, 0.18, 0.3]];
+    for (const [bx, by, br] of bumps) { ctx.moveTo(bx * w + br * w, by * h); ctx.ellipse(bx * w, by * h, br * w, br * w * (h / w) * 1.9, 0, 0, 7); }
+    ctx.fill(); ctx.restore();
+    paperText(ctx, el, h * 0.26, w * 0.7, h * 0.06);
+  } else if (el.v === 'heartlbl') {
+    ctx.save(); ctx.shadowColor = 'rgba(60,30,40,.22)'; ctx.shadowBlur = 6 * s; ctx.shadowOffsetY = 2 * s; ctx.fillStyle = el.c;
+    ctx.beginPath(); ctx.moveTo(0, h * 0.42);
+    ctx.bezierCurveTo(-w * 0.62, -h * 0.05, -w * 0.32, -h * 0.62, 0, -h * 0.22);
+    ctx.bezierCurveTo(w * 0.32, -h * 0.62, w * 0.62, -h * 0.05, 0, h * 0.42); ctx.fill(); ctx.restore();
+    paperText(ctx, el, h * 0.17, w * 0.56, -h * 0.03);
+  } else if (el.v === 'burst') {
+    ctx.save(); ctx.shadowColor = 'rgba(60,30,40,.22)'; ctx.shadowBlur = 6 * s; ctx.shadowOffsetY = 2 * s; ctx.fillStyle = el.c;
+    const R = Math.min(w, h) / 2, n = 18; ctx.beginPath();
+    for (let i = 0; i < n * 2; i++) { const a = (i / (n * 2)) * Math.PI * 2 - Math.PI / 2, rr = i % 2 ? R * 0.8 : R; ctx.lineTo(Math.cos(a) * rr * (w / Math.min(w, h)), Math.sin(a) * rr * (h / Math.min(w, h))); }
+    ctx.closePath(); ctx.fill(); ctx.restore();
+    paperText(ctx, el, R * 0.32, R * 1.3, 0);
+  } else if (el.v === 'ticket') {
+    ctx.save(); ctx.shadowColor = 'rgba(60,30,40,.22)'; ctx.shadowBlur = 6 * s; ctx.shadowOffsetY = 2 * s; ctx.fillStyle = el.c;
+    const nr = h * 0.17;
+    ctx.beginPath(); ctx.moveTo(-w / 2, -h / 2); ctx.lineTo(w / 2, -h / 2); ctx.lineTo(w / 2, -nr); ctx.arc(w / 2, 0, nr, -Math.PI / 2, Math.PI / 2, true);
+    ctx.lineTo(w / 2, h / 2); ctx.lineTo(-w / 2, h / 2); ctx.lineTo(-w / 2, nr); ctx.arc(-w / 2, 0, nr, Math.PI / 2, -Math.PI / 2, true); ctx.closePath(); ctx.fill(); ctx.restore();
+    ctx.strokeStyle = 'rgba(255,255,255,.9)'; ctx.lineWidth = Math.max(2, h * 0.025); ctx.setLineDash([h * 0.06, h * 0.05]);
+    ctx.strokeRect(-w / 2 + h * 0.12, -h / 2 + h * 0.12, w - h * 0.24, h - h * 0.24); ctx.setLineDash([]);
+    paperText(ctx, el, h * 0.3, w * 0.78, 0);
+  } else if (el.v === 'tag') {
+    ctx.save(); ctx.shadowColor = 'rgba(60,30,40,.22)'; ctx.shadowBlur = 6 * s; ctx.shadowOffsetY = 2 * s; ctx.fillStyle = el.c;
+    const k = h * 0.5;
+    ctx.beginPath(); ctx.moveTo(-w / 2 + k, -h / 2); ctx.lineTo(w / 2, -h / 2); ctx.lineTo(w / 2, h / 2); ctx.lineTo(-w / 2 + k, h / 2); ctx.lineTo(-w / 2, 0); ctx.closePath(); ctx.fill(); ctx.restore();
+    ctx.fillStyle = '#FFFFFF'; ctx.beginPath(); ctx.arc(-w / 2 + k * 0.62, 0, h * 0.09, 0, 7); ctx.fill();
+    ctx.strokeStyle = '#B8A090'; ctx.lineWidth = Math.max(1.5, h * 0.02); ctx.beginPath(); ctx.moveTo(-w / 2 + k * 0.62, 0); ctx.bezierCurveTo(-w / 2 + k * 0.2, -h * 0.5, -w / 2 - k * 0.2, -h * 0.4, -w / 2 - k * 0.1, -h * 0.62); ctx.stroke();
+    ctx.save(); ctx.translate(k * 0.25, 0); paperText(ctx, el, h * 0.34, w - k * 1.3, 0); ctx.restore();
+  } else if (el.v === 'rosette') {
+    const R = Math.min(w, h * 0.72) / 2, cy = -h / 2 + R;
+    ctx.save(); ctx.shadowColor = 'rgba(60,30,40,.22)'; ctx.shadowBlur = 6 * s; ctx.shadowOffsetY = 2 * s;
+    ctx.fillStyle = shade(el.c, -0.12);
+    for (const sd of [-1, 1]) { ctx.beginPath(); ctx.moveTo(sd * R * 0.15, cy); ctx.lineTo(sd * R * 0.75, h / 2); ctx.lineTo(sd * R * 0.45, h / 2 - R * 0.22); ctx.lineTo(sd * R * 0.2, h / 2 - 2); ctx.closePath(); ctx.fill(); }
+    ctx.fillStyle = el.c; ctx.beginPath(); const n = 16;
+    for (let i = 0; i < n; i++) { const a = (i / n) * Math.PI * 2; ctx.moveTo(Math.cos(a) * R * 0.84 + R * 0.18, cy + Math.sin(a) * R * 0.84); ctx.arc(Math.cos(a) * R * 0.84, cy + Math.sin(a) * R * 0.84, R * 0.18, 0, 7); }
+    ctx.moveTo(R * 0.86, cy); ctx.arc(0, cy, R * 0.86, 0, 7); ctx.fill(); ctx.restore();
+    ctx.fillStyle = '#FFFFFF'; ctx.beginPath(); ctx.arc(0, cy, R * 0.64, 0, 7); ctx.fill();
+    paperText(ctx, el, R * 0.3, R * 1.1, cy);
+  } else if (el.v === 'stampc') {
+    const R = Math.min(w, h) / 2;
+    ctx.strokeStyle = el.c; ctx.globalAlpha = 0.85; ctx.lineWidth = R * 0.06;
+    ctx.beginPath(); ctx.arc(0, 0, R * 0.94, 0, 7); ctx.stroke();
+    ctx.lineWidth = R * 0.025; ctx.beginPath(); ctx.arc(0, 0, R * 0.78, 0, 7); ctx.stroke();
+    const t2 = Object.assign({}, el, { tc: el.c }); paperText(ctx, t2, R * 0.24, R * 1.3, 0);
+    ctx.fillStyle = el.c; for (const sd of [-1, 1]) { ctx.beginPath(); ctx.arc(sd * R * 0.62, 0, R * 0.04, 0, 7); ctx.fill(); }
+  } else if (el.v === 'doodle') {
+    ctx.strokeStyle = el.c; ctx.fillStyle = el.c; ctx.lineWidth = Math.max(3, Math.min(w, h) * 0.05); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    const m2 = Math.min(w, h) / 2, k = el.k2;
+    ctx.beginPath();
+    if (k === 'heart') { ctx.moveTo(0, m2 * 0.8); ctx.bezierCurveTo(-m2 * 1.3, -m2 * 0.1, -m2 * 0.6, -m2 * 1.2, 0, -m2 * 0.45); ctx.bezierCurveTo(m2 * 0.6, -m2 * 1.25, m2 * 1.35, -m2 * 0.05, m2 * 0.05, m2 * 0.82); }
+    else if (k === 'star') { for (let i = 0; i <= 10; i++) { const a = (i / 10) * Math.PI * 2 - Math.PI / 2, rr = i % 2 ? m2 * 0.42 : m2 * 0.95; ctx.lineTo(Math.cos(a) * rr, Math.sin(a) * rr); } }
+    else if (k === 'arrow') { ctx.moveTo(-w / 2 + 6, h * 0.25); ctx.bezierCurveTo(-w * 0.1, -h * 0.45, w * 0.15, h * 0.4, w / 2 - 8, -h * 0.15); ctx.moveTo(w / 2 - 8 - h * 0.28, -h * 0.25); ctx.lineTo(w / 2 - 8, -h * 0.15); ctx.lineTo(w / 2 - 8 - h * 0.12, h * 0.1); }
+    else if (k === 'squiggle') { ctx.moveTo(-w / 2 + 6, 0); for (let x = -w / 2 + 6; x <= w / 2 - 6; x += 4) ctx.lineTo(x, Math.sin((x / w) * Math.PI * 6) * h * 0.3); }
+    else if (k === 'swirl') { for (let a = 0; a < Math.PI * 5; a += 0.15) { const rr = (a / (Math.PI * 5)) * m2 * 0.95; ctx.lineTo(Math.cos(a) * rr, Math.sin(a) * rr); } }
+    else if (k === 'sparkle') { for (const [cx, cy, r] of [[-w * 0.18, -h * 0.1, m2 * 0.55], [w * 0.28, h * 0.22, m2 * 0.3], [w * 0.25, -h * 0.32, m2 * 0.2]]) { ctx.moveTo(cx, cy - r); ctx.quadraticCurveTo(cx, cy, cx + r, cy); ctx.quadraticCurveTo(cx, cy, cx, cy + r); ctx.quadraticCurveTo(cx, cy, cx - r, cy); ctx.quadraticCurveTo(cx, cy, cx, cy - r); } ctx.fill(); }
+    else if (k === 'circle') { const R2 = rng(7); for (let a = 0; a <= Math.PI * 2.15; a += 0.12) { const j = 1 + (R2() - 0.5) * 0.04; ctx.lineTo(Math.cos(a) * w * 0.46 * j, Math.sin(a) * h * 0.44 * j); } }
+    else if (k === 'underline') { ctx.moveTo(-w / 2 + 6, -h * 0.1); ctx.quadraticCurveTo(0, h * 0.2, w / 2 - 6, -h * 0.15); ctx.moveTo(-w * 0.35, h * 0.2); ctx.quadraticCurveTo(0, h * 0.4, w * 0.4, h * 0.15); }
+    if (k !== 'sparkle') ctx.stroke();
   } else if (el.v === 'confetti') {
-    const R = rng(el.seed || 1), cols = ['#F4B8C5', '#A9D8BE', '#BBA9E3', '#F5C3A0', '#9CC9E0', '#F2D98D'];
+    const R = rng(el.seed || 1), cols = el.cols || ['#F4B8C5', '#A9D8BE', '#BBA9E3', '#E1D9F3', '#9CC9E0', '#F2D98D'];
     for (let i = 0; i < 46; i++) {
       const x = (R() - 0.5) * w, y = (R() - 0.5) * h, sz = 8 + R() * 14;
       ctx.save(); ctx.translate(x, y); ctx.rotate(R() * 6.28); ctx.fillStyle = cols[i % cols.length]; ctx.globalAlpha = 0.9;

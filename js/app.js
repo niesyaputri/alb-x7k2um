@@ -5,6 +5,7 @@ import { bgThumb } from './bg.js';
 import { renderToCanvas, pageThumb, prepare, releaseAll } from './render.js';
 import { openEditor, newPage, pageStyle, applyStyle, themeOf } from './editor.js';
 import { makePdf } from './pdf.js';
+import { autoAlbumFlow } from './auto.js';
 import { $, $$, el, esc, ic, toast, sheet, confirmBox, askText, actionSheet, shareFiles, downloadBlob, fmtBytes, sleep, pickFiles } from './ui.js';
 
 const view = () => $('#view');
@@ -55,6 +56,7 @@ function setNav(active) {
 document.addEventListener('click', (e) => {
   const g = e.target.closest('[data-go]'); if (g) go(g.dataset.go);
   if (e.target.closest('[data-new]')) newAlbumSheet();
+  if (e.target.closest('[data-auto]')) { const sb = e.target.closest('.sheet-back'); if (sb) { sb.classList.remove('on'); setTimeout(() => sb.remove(), 200); } startAuto(); }
 });
 
 /* ---------- Pengenalan ---------- */
@@ -77,10 +79,10 @@ async function homeScreen() {
   view().innerHTML = `<div class="scr">
     <header class="hd"><div><h1>MemoriKu</h1><p class="sub">Album kenangan keluarga</p></div></header>
     ${due ? `<button class="card warn" data-go="#/atur">${ic('shield-check', 26)}<div><b>Waktunya backup</b><small>${settings.lastBackup ? 'Terakhir ' + fmtDate(new Date(settings.lastBackup).toISOString().slice(0, 10)) : 'Belum pernah backup'}. Simpan salinan agar kenangan aman.</small></div></button>` : ''}
+    <button class="card auto" data-auto>${ic('sparkle', 28, true)}<div><b>Auto Album</b><small>Pilih banyak foto sekaligus, MemoriKu menata otomatis per tanggal lengkap dengan judul, umur, dan hiasan.</small></div>${ic('caret-right', 20)}</button>
     <div class="chips scroll pad">${kinds.map(([k, n]) => `<button class="chip ${filterKind === k ? 'on' : ''}" data-kind="${k}">${n}</button>`).join('')}</div>
     <div class="agrid" id="agrid"></div>
     ${!albums.length ? `<div class="empty">${ic('book-open', 56)}<h3>Belum ada album</h3><p>Ketuk tombol + di bawah untuk membuat album pertama.</p></div>` : ''}
-    <div class="card soon">${ic('sparkle', 26)}<div><b>Auto Album</b><small>Foto otomatis tertata jadi album, hadir di tahap 2.</small></div><span class="pill">Segera</span></div>
   </div>`;
   const grid = $('#agrid');
   for (const a of shown) {
@@ -102,12 +104,14 @@ function kindName(a) {
   return 'Keluarga';
 }
 
+async function startAuto() { settings = await db.settings(); autoAlbumFlow(settings, (id) => go('#/album/' + id)); }
 function newAlbumSheet() {
   const st = { name: '', kind: 'child', kids: new Set(), size: 'r34', orient: 'port', theme: 'pastel' };
   const s = sheet('', { cls: 'tall' });
   const draw = () => {
     s.body.innerHTML = `<h3>Album baru</h3>
-    <input class="inp" id="an" placeholder="Nama album, mis. Seira 2026" value="${esc(st.name)}">
+    <button class="card auto mini" data-auto>${ic('sparkle', 24, true)}<div><b>Buat otomatis dari banyak foto</b><small>Auto Album menata halamannya untukmu</small></div>${ic('caret-right', 18)}</button>
+    <input class="inp" id="an" placeholder="Nama album, misalnya Seira 2026" value="${esc(st.name)}">
     <h4>Jenis</h4><div class="chips">${[['child', 'Anak'], ['together', 'Bareng'], ['family', 'Keluarga / lainnya']].map(([k, n]) => `<button class="chip ${st.kind === k ? 'on' : ''}" data-k="${k}">${n}</button>`).join('')}</div>
     ${st.kind !== 'family' ? `<h4>Anak di album ini</h4><div class="chips">${settings.children.length ? settings.children.map((c) => `<button class="chip ${st.kids.has(c.id) ? 'on' : ''}" data-kid="${c.id}">${esc(c.name)}</button>`).join('') : '<small class="muted">Tambah anak dulu di tab Anak agar umur otomatis bisa dipakai.</small>'}</div>` : ''}
     <h4>Ukuran halaman</h4><div class="chips">${Object.entries(SIZES).map(([k, v]) => `<button class="chip ${st.size === k ? 'on' : ''}" data-sz="${k}">${v.name}</button>`).join('')}</div>
@@ -126,7 +130,7 @@ function newAlbumSheet() {
     else if ((b = t.closest('[data-or]'))) { st.orient = b.dataset.or; draw(); }
     else if ((b = t.closest('[data-th]'))) { st.theme = b.dataset.th; draw(); }
     else if (t.closest('[data-create]')) {
-      const album = { id: db.uid(), name: st.name.trim() || 'Album baru', kind: st.kind, childIds: [...st.kids], size: st.size, orient: st.orient, theme: st.theme, created: Date.now(), updated: Date.now() };
+      const album = { id: db.uid(), name: st.name.trim() || ([...st.kids].map((i) => (settings.children.find((c) => c.id === i) || {}).name).filter(Boolean).join(' & ') || 'Album') + ' ' + new Date().toLocaleDateString('id-ID', { month: 'long', year: 'numeric' }), kind: st.kind, childIds: [...st.kids], size: st.size, orient: st.orient, theme: st.theme, created: Date.now(), updated: Date.now() };
       await db.put('albums', album);
       await db.put('pages', newPage(album, 0, themeOf(album.theme)));
       db.requestPersist();
@@ -362,7 +366,7 @@ function exportSheet(album, pages, only) {
   let files = null;
   const draw = () => {
     s.body.innerHTML = `<h3>Export album</h3>
-    <h4>Halaman</h4>${segHtml([['all', `Semua (${pages.length})`], ['one', only === null ? 'Halaman 1' : `Hanya hal. ${only + 1}`]], st.scope, 'scope')}
+    <h4>Halaman</h4>${segHtml([['all', `Semua (${pages.length})`], ['one', only === null ? 'Halaman 1' : `Hanya halaman ${only + 1}`]], st.scope, 'scope')}
     <h4>Format</h4>${segHtml([['pdf', 'PDF'], ['png', 'Gambar PNG']], st.fmt, 'fmt')}
     <h4>Kualitas</h4>${segHtml([['hemat', 'Hemat · untuk dibagikan'], ['tinggi', 'Tinggi · untuk dicetak']], st.q, 'q')}
     <label class="tog"><input type="checkbox" id="xm" ${st.margin ? 'checked' : ''}><span>Tambah margin aman untuk cetak</span></label>
@@ -407,7 +411,7 @@ const slug = (s) => (s || 'album').toLowerCase().replace(/[^a-z0-9]+/g, '-').rep
 async function slideshow(album, pages) {
   if (!pages.length) return;
   const [W, H] = pageSize(album);
-  const root = el(`<div class="ss"><div class="ss-stage"></div><div class="ss-ui"><div class="ss-top"><button class="ib light" data-x="close">${ic('x', 26)}</button><span id="ssn"></span></div><div class="ss-bot"><button class="ib light" data-x="prev">${ic('caret-left', 28)}</button><button class="ib light big" data-x="play">${ic('pause', 28, true)}</button><button class="ib light" data-x="next">${ic('caret-right', 28)}</button><select id="ssi"><option value="3000">3 dtk</option><option value="5000" selected>5 dtk</option><option value="8000">8 dtk</option></select></div></div></div>`);
+  const root = el(`<div class="ss"><div class="ss-stage"></div><div class="ss-ui"><div class="ss-top"><button class="ib light" data-x="close">${ic('x', 26)}</button><span id="ssn"></span></div><div class="ss-bot"><button class="ib light" data-x="prev">${ic('caret-left', 28)}</button><button class="ib light big" data-x="play">${ic('pause', 28, true)}</button><button class="ib light" data-x="next">${ic('caret-right', 28)}</button><select id="ssi"><option value="3000">3 detik</option><option value="5000" selected>5 detik</option><option value="8000">8 detik</option></select></div></div></div>`);
   document.body.appendChild(root);
   const stage = $('.ss-stage', root);
   let i = 0, timer = 0, playing = true, uiT = 0, busy = false;

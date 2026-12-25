@@ -113,11 +113,12 @@ export const GRADIENTS = [
 ];
 
 export const FONT_GROUPS = [
-  { name: 'Lucu', fonts: [['Fredoka', 600], ['Baloo 2', 600], ['Chewy', 400], ['Sniglet', 800]] },
-  { name: 'Tulisan', fonts: [['Caveat', 700], ['Patrick Hand', 400], ['Indie Flower', 400], ['Shadows Into Light', 400], ['Amatic SC', 700]] },
-  { name: 'Cantik', fonts: [['Pacifico', 400], ['Dancing Script', 600], ['Great Vibes', 400], ['Lobster', 400]] },
+  { name: 'Lucu', fonts: [['Fredoka', 600], ['Baloo 2', 600], ['Chewy', 400], ['Sniglet', 800], ['Grandstander', 700], ['Sour Gummy', 600], ['Cherry Bomb One', 400], ['Lilita One', 400], ['Bubblegum Sans', 400], ['Mali', 600], ['Itim', 400]] },
+  { name: 'Tulisan tangan', fonts: [['Caveat', 700], ['Patrick Hand', 400], ['Indie Flower', 400], ['Shadows Into Light', 400], ['Amatic SC', 700], ['Gaegu', 700], ['Kalam', 700], ['Gloria Hallelujah', 400], ['Coming Soon', 400], ['Permanent Marker', 400], ['Playpen Sans', 600], ['Delius', 400]] },
+  { name: 'Cantik', fonts: [['Pacifico', 400], ['Dancing Script', 600], ['Great Vibes', 400], ['Lobster', 400], ['Sacramento', 400], ['Satisfy', 400], ['Parisienne', 400], ['Allura', 400], ['Kaushan Script', 400]] },
+  { name: 'Judul tebal', fonts: [['Righteous', 400], ['Abril Fatface', 400], ['Fredericka the Great', 400]] },
   { name: 'Mesin ketik', fonts: [['Special Elite', 400], ['Courier Prime', 700]] },
-  { name: 'Rapi', fonts: [['Nunito', 800], ['Quicksand', 700], ['Playfair Display', 600]] },
+  { name: 'Rapi', fonts: [['Nunito', 800], ['Quicksand', 700], ['Playfair Display', 600], ['Comfortaa', 700], ['Poppins', 600], ['Josefin Sans', 600], ['Cormorant Garamond', 600]] },
 ];
 export const ALL_FONTS = FONT_GROUPS.flatMap((g) => g.fonts);
 export const fontWeight = (name) => (ALL_FONTS.find((f) => f[0] === name) || [0, 600])[1];
@@ -134,6 +135,12 @@ export const EMOJI = [
   { name: 'Pesta', list: E('🎉 🎊 🎈 🎁 🎀 🪅 🎆 🎇 🥂 🎶 🎵 🎤 🎸 🥁 🎪 🎠 🎡 🎢 🎭 👑 💎 🪄 🎄 🎃') },
   { name: 'Ibadah & syukur', list: E('🕌 🕋 🌙 ☪️ 📿 🤲 🕊️ 🌴 ✈️ 🧳 🤍 🌅 🏝️ 🕯️') },
   { name: 'Jalan-jalan', list: E('✈️ 🚗 🚌 🚂 🚲 🛵 ⛵ 🚢 🗺️ 🧭 🏝️ 🏖️ ⛰️ 🏕️ 🏠 🏰 🗼 🌅 🌄 📷 📸 🧳 🛍️') },
+  { name: 'Bayi & balita', list: E('👶 🍼 🧸 🐣 🐥 🎀 🧷 🛁 🧴 👣 🚼 🪀 🪁 🧩 🎠 🛝 🍼 🥣 🧦 🌙 💤 🤱 👼 🫧') },
+  { name: 'Rumah', list: E('🏠 🏡 🛋️ 🛏️ 🪴 🕯️ 🧺 🧹 🍳 🥘 🍲 🫖 🪟 🚪 🔑 🧸 📺 🎮 📷 🖼️ 🧶 🪡 🛒 🎁') },
+  { name: 'Liburan', list: E('🏖️ ⛱️ 🏝️ 🌊 🐚 🦀 🐠 🏕️ ⛺ 🌄 🌅 🗻 🏔️ 🌋 🎡 🎢 🗼 🏰 🏯 📸 🧳 🎒 🍹 🥥 🍉 🕶️ 👒 🩴') },
+  { name: 'Olahraga', list: E('⚽ 🏀 🏐 🏸 🎾 🏓 🏊 🚴 🤸 🥋 🏃 ⛹️ 🛹 🛼 ⛸️ 🥅 🏆 🥇 🥈 🥉 🎖️ 🏅 🤾 🧗 🏇') },
+  { name: 'Ulang tahun', list: E('🎂 🧁 🍰 🕯️ 🎈 🎉 🎊 🎁 🎀 🥳 👑 🪅 🍭 🍬 🍫 🍩 🍪 🥤 🎵 🎶 ✨ 💝 🎆 🌟') },
+  { name: 'Hari besar', list: E('🌙 ⭐ 🕌 🤲 🍽️ 🥮 🧧 🎆 🇮🇩 🎏 🎐 🪔 🎄 🎅 ❄️ ☃️ 🎃 🐣 🌷 💐 🎓 📜 🏅') },
   { name: 'Simbol', list: E('✅ ❗ ❓ 💯 🔔 ➕ ➡️ 📍 🏷️ ♾️ 🆒 🆕 🔖 💬 💭 🗨️') },
 ];
 
@@ -146,14 +153,17 @@ export const PAPERS = [
       ...TAPE_COLORS.map((a) => ({ v: 'tape', c: { k: 'solid', a }, w: 300, h: 84 })),
       ...TAPE_COLORS.slice(0, 4).map((a, i) => ({ v: 'tape', c: { k: 'stripe', a, b: '#FFFFFF' }, w: 300, h: 84 })),
       ...TAPE_COLORS.slice(0, 4).map((a) => ({ v: 'tape', c: { k: 'dots', a, b: '#FFFFFF' }, w: 300, h: 84 })),
-      ...TAPE_COLORS.slice(0, 3).map((a) => ({ v: 'tape', c: { k: 'check', a, b: '#FFFFFF' }, w: 300, h: 84 })),
+      ...TAPE_COLORS.map((a) => ({ v: 'tape', c: { k: 'check', a, b: '#FFFFFF' }, w: 300, h: 84 })),
+      ...['#C9B7A0', '#E6CDAA', '#B5C9A8', '#E1D9F3', '#FDE9EE', '#3F3340'].map((a, i) => ({ v: 'tape', c: { k: ['solid', 'dots', 'stripe', 'dots', 'stripe', 'dots'][i], a, b: i === 5 ? '#F4B8C5' : '#FFFFFF' }, w: 300, h: 84 })),
     ],
   },
   {
     id: 'bunting', name: 'Bendera',
     items: [
       { v: 'bunting', cols: ['#F4B8C5', '#A9D8BE', '#E1D9F3', '#FADFCB', '#D2E6F2'], w: 700, h: 170 },
-      { v: 'bunting', cols: ['#F5C3A0', '#F2D98D', '#A9D8BE', '#9CC9E0', '#BBA9E3'], w: 700, h: 170 },
+      { v: 'bunting', cols: ['#F4B8C5', '#F2D98D', '#A9D8BE', '#9CC9E0', '#BBA9E3'], w: 700, h: 170 },
+      { v: 'bunting', cols: ['#F5C3A0', '#F2D98D', '#F4B8C5', '#FFFFFF', '#A9D8BE'], w: 700, h: 170 },
+      { v: 'bunting', cols: ['#BBA9E3', '#E1D9F3', '#F4B8C5', '#FDE9EE', '#BBA9E3'], w: 700, h: 170 },
       { v: 'bunting', cols: ['#F4B8C5', '#FFFFFF', '#F4B8C5', '#FFFFFF', '#F4B8C5'], w: 700, h: 170 },
       { v: 'bunting', cols: ['#9CC9E0', '#FFFFFF', '#9CC9E0', '#FFFFFF', '#9CC9E0'], w: 700, h: 170 },
     ],
@@ -184,6 +194,43 @@ export const PAPERS = [
     ],
   },
   {
+    id: 'bubble', name: 'Balon kata',
+    items: ['#FFFFFF', '#FDE9EE', '#E4F2E8', '#F4F0FB', '#FBF1D6', '#DCEBF5'].map((c, i) => ({ v: 'bubble', c, text: ['Hai!', 'Seru!', 'Sayang', 'Yeay!', 'Wow', 'Lucu'][i], font: 'Fredoka', w: 420, h: 220 })),
+  },
+  {
+    id: 'cloudlbl', name: 'Awan teks',
+    items: ['#FFFFFF', '#FDE9EE', '#F4F0FB', '#E4F2E8'].map((c) => ({ v: 'cloud', c, text: 'Mimpi indah', font: 'Sniglet', w: 520, h: 300 })),
+  },
+  {
+    id: 'heartlbl', name: 'Hati teks',
+    items: ['#F4B8C5', '#F08FA3', '#BBA9E3', '#FDE9EE'].map((c) => ({ v: 'heartlbl', c, text: 'Love', font: 'Pacifico', tc: c === '#FDE9EE' ? '#B84A64' : '#FFFFFF', w: 360, h: 330 })),
+  },
+  {
+    id: 'burst', name: 'Ledakan',
+    items: ['#F2D98D', '#F4B8C5', '#A9D8BE', '#BBA9E3'].map((c) => ({ v: 'burst', c, text: 'Hore!', font: 'Lilita One', w: 340, h: 340 })),
+  },
+  {
+    id: 'ticket', name: 'Tiket',
+    items: ['#F4B8C5', '#A9D8BE', '#BBA9E3', '#9CC9E0'].map((c) => ({ v: 'ticket', c, text: 'Liburan 2026', font: 'Righteous', tc: '#FFFFFF', w: 560, h: 200 })),
+  },
+  {
+    id: 'tag', name: 'Label gantung',
+    items: ['#FBF1D6', '#FDE9EE', '#E4F2E8', '#E6CDAA'].map((c) => ({ v: 'tag', c, text: 'Kenangan', font: 'Caveat', w: 440, h: 170 })),
+  },
+  {
+    id: 'rosette', name: 'Medali',
+    items: ['#F4B8C5', '#9CC9E0', '#A9D8BE', '#F2D98D'].map((c) => ({ v: 'rosette', c, text: 'Juara', font: 'Fredoka', w: 300, h: 400 })),
+  },
+  {
+    id: 'stampc', name: 'Stempel',
+    items: ['#C2456B', '#3B7AA3', '#3E7A5C', '#6B55B0'].map((c, i) => ({ v: 'stampc', c, text: ['Hari\npertama', 'Lulus!', 'Sehat\nselalu', 'Best\nday'][i], font: 'Special Elite', w: 300, h: 300 })),
+  },
+  {
+    id: 'doodle', name: 'Coretan',
+    items: [['heart', '#F08FA3'], ['star', '#E8B84A'], ['arrow', '#6B55B0'], ['squiggle', '#3E7A5C'], ['swirl', '#C2456B'], ['sparkle', '#E8B84A'], ['circle', '#F08FA3'], ['underline', '#3B7AA3'], ['heart', '#3F3340'], ['star', '#9CC9E0'], ['sparkle', '#FFFFFF'], ['arrow', '#3F3340']]
+      .map(([k2, c]) => ({ v: 'doodle', k2, c, w: ['arrow', 'squiggle', 'underline'].includes(k2) ? 360 : 240, h: ['arrow', 'squiggle', 'underline'].includes(k2) ? 140 : 240 })),
+  },
+  {
     id: 'confetti', name: 'Konfeti',
     items: [{ v: 'confetti', seed: 3, w: 520, h: 360 }, { v: 'confetti', seed: 11, w: 520, h: 360 }, { v: 'confetti', seed: 29, w: 520, h: 360 }],
   },
@@ -199,8 +246,28 @@ export const THEMES = [
   { id: 'bw', name: 'Hitam Putih', bg: { t: 'pat', id: 'stripes', fg: '#DADADA', bg: '#F7F7F7' }, frame: 'thin', font: 'Playfair Display', tc: '#2B2B2B', accent: '#8C8591', filter: 'bw' },
   { id: 'night', name: 'Malam Bintang', bg: { t: 'pat', id: 'stars', fg: '#F2D98D', bg: '#26264A' }, frame: 'plain', font: 'Pacifico', tc: '#FFFFFF', accent: '#F2D98D' },
   { id: 'berry', name: 'Strawberry', bg: { t: 'pat', id: 'hearts', fg: '#F08FA3', bg: '#FFF0F3' }, frame: 'round', font: 'Lobster', tc: '#C2456B', accent: '#F08FA3' },
-  { id: 'rainbow', name: 'Pelangi', bg: { t: 'pat', id: 'confetti', fg: '#F4B8C5', bg: '#FFFDF8' }, frame: 'plain', font: 'Sniglet', tc: '#E58A4B', accent: '#F5C3A0' },
+  { id: 'rainbow', name: 'Pelangi', bg: { t: 'pat', id: 'confetti', fg: '#F4B8C5', bg: '#FFFDF8' }, frame: 'plain', font: 'Sniglet', tc: '#B84A64', accent: '#F4B8C5' },
   { id: 'calm', name: 'Hijau Tenang', bg: { t: 'pat', id: 'waves', fg: '#B5C9A8', bg: '#F1F6EC' }, frame: 'thin', font: 'Nunito', tc: '#3E5C4F', accent: '#B5C9A8' },
+  { id: 'lavender', name: 'Lavender', bg: { t: 'pat', id: 'flowers', fg: '#BBA9E3', bg: '#F6F2FC' }, frame: 'round', font: 'Parisienne', tc: '#6B55B0', accent: '#BBA9E3' },
+  { id: 'peach', name: 'Peach Lembut', bg: { t: 'grad', a: '#FFF1E6', b: '#FDE2E4' }, frame: 'polaroid', font: 'Grandstander', tc: '#B5604A', accent: '#F5C3A0' },
+  { id: 'mint', name: 'Mint Segar', bg: { t: 'pat', id: 'dots', fg: '#A9D8BE', bg: '#F3FAF6' }, frame: 'round', font: 'Comfortaa', tc: '#2F6F55', accent: '#A9D8BE' },
+  { id: 'ocean', name: 'Laut Biru', bg: { t: 'pat', id: 'waves', fg: '#9CC9E0', bg: '#F2F8FC' }, frame: 'round', font: 'Bubblegum Sans', tc: '#2F6F8C', accent: '#9CC9E0' },
+  { id: 'baby', name: 'Bayi Mungil', bg: { t: 'pat', id: 'clouds', fg: '#FFFFFF', bg: '#F9D5DE' }, frame: 'circle', font: 'Sour Gummy', tc: '#B84A64', accent: '#F4B8C5' },
+  { id: 'babyblue', name: 'Bayi Biru', bg: { t: 'pat', id: 'stars', fg: '#FFFFFF', bg: '#CFE5F3' }, frame: 'circle', font: 'Sour Gummy', tc: '#3B7AA3', accent: '#9CC9E0' },
+  { id: 'vintage', name: 'Vintage Cokelat', bg: { t: 'pat', id: 'paper', fg: '#E8DCC8', bg: '#F5EBDA' }, frame: 'stamp', font: 'Cormorant Garamond', tc: '#5A4632', accent: '#C9B7A0', filter: 'sepia' },
+  { id: 'journal', name: 'Jurnal Harian', bg: { t: 'pat', id: 'lined', fg: '#E3A6B4', bg: '#FFFDF8' }, frame: 'tape', font: 'Gaegu', tc: '#4A3B2C', accent: '#F4B8C5' },
+  { id: 'scrap', name: 'Scrapbook Kraft', bg: { t: 'pat', id: 'kraft', fg: '#6E7F66', bg: '#C9D4BD' }, frame: 'torn', font: 'Permanent Marker', tc: '#3E4A38', accent: '#B5C9A8' },
+  { id: 'ramadan', name: 'Ramadan Syahdu', bg: { t: 'pat', id: 'stars', fg: '#F2D98D', bg: '#1F3B35' }, frame: 'thin', font: 'Kaushan Script', tc: '#F2D98D', accent: '#F2D98D' },
+  { id: 'lebaran', name: 'Lebaran Hijau', bg: { t: 'pat', id: 'diamond', fg: '#A9D8BE', bg: '#F3FAF6' }, frame: 'thin', font: 'Satisfy', tc: '#2F6F55', accent: '#E8B84A' },
+  { id: 'birthday', name: 'Ultah Pelangi', bg: { t: 'pat', id: 'confetti', fg: '#BBA9E3', bg: '#FFFDF8' }, frame: 'polaroid', font: 'Cherry Bomb One', tc: '#C2456B', accent: '#F4B8C5' },
+  { id: 'cinema', name: 'Film Klasik', bg: { t: 'color', c: '#2B2730' }, frame: 'film', font: 'Righteous', tc: '#F7F4EE', accent: '#F2D98D' },
+  { id: 'minimal', name: 'Putih Bersih', bg: { t: 'color', c: '#FFFFFF' }, frame: 'thin', font: 'Josefin Sans', tc: '#3F3340', accent: '#D9CCD1' },
+  { id: 'elegant', name: 'Elegan Krem', bg: { t: 'grad', a: '#FBF6EC', b: '#EFE3D0' }, frame: 'thin', font: 'Allura', tc: '#6A5440', accent: '#C9B7A0' },
+  { id: 'checkpink', name: 'Kotak Pink', bg: { t: 'pat', id: 'checker', fg: '#F4B8C5', bg: '#FFFFFF' }, frame: 'polaroid', font: 'Lilita One', tc: '#C2456B', accent: '#F4B8C5' },
+  { id: 'sunny', name: 'Kuning Ceria', bg: { t: 'pat', id: 'dots', fg: '#F2D98D', bg: '#FFFBEA' }, frame: 'round', font: 'Mali', tc: '#7A6420', accent: '#F2D98D' },
+  { id: 'forest', name: 'Hutan Daun', bg: { t: 'grad', a: '#EAF3E4', b: '#D6E7D0' }, frame: 'polaroid', font: 'Kalam', tc: '#3E5C4F', accent: '#8AA66A' },
+  { id: 'school2', name: 'Buku Tulis', bg: { t: 'pat', id: 'grid', fg: '#F4B8C5', bg: '#FFFFFF' }, frame: 'tape', font: 'Playpen Sans', tc: '#6B55B0', accent: '#BBA9E3' },
+  { id: 'galaxy', name: 'Galaksi Ungu', bg: { t: 'pat', id: 'stars', fg: '#FFFFFF', bg: '#3A2E5C' }, frame: 'circle', font: 'Fredericka the Great', tc: '#F6F2FC', accent: '#BBA9E3' },
   { id: 'rain', name: 'Musim Hujan', bg: { t: 'pat', id: 'stripes', fg: '#B9D6E8', bg: '#EEF5FA' }, frame: 'tape', font: 'Caveat', tc: '#4A6A82', accent: '#9CC9E0' },
 ];
 

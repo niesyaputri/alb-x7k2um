@@ -45,7 +45,7 @@ export const PATTERNS = [
   { id: 'flowers', name: 'Bunga', tab: 'motif', v: [['#F4B8C5', '#EEF7F0'], ['#BBA9E3', '#FFF8F0'], ['#F5C3A0', '#EEF7F0'], ['#FFFFFF', '#F4B8C5']] },
   { id: 'diamond', name: 'Berlian', tab: 'motif', v: [['#F4B8C5', '#FFF3F5'], ['#9CC9E0', '#F2F8FC'], ['#A9D8BE', '#F3FAF6']] },
   { id: 'waves', name: 'Gelombang', tab: 'motif', v: [['#B5C9A8', '#F1F6EC'], ['#9CC9E0', '#F2F8FC'], ['#F4B8C5', '#FFF3F5'], ['#BBA9E3', '#F6F2FC']] },
-  { id: 'confetti', name: 'Konfeti', tab: 'motif', v: [['#F4B8C5', '#FFFDF8'], ['#9CC9E0', '#FFF6EE'], ['#F5C3A0', '#F3FAF6']] },
+  { id: 'confetti', name: 'Konfeti', tab: 'motif', v: [['#F4B8C5', '#FFFDF8'], ['#9CC9E0', '#F2F8FC'], ['#BBA9E3', '#F3FAF6']] },
   { id: 'checker', name: 'Catur', tab: 'motif', v: [['#F4B8C5', '#FFFFFF'], ['#9CC9E0', '#FFFFFF'], ['#2F2A3A', '#F7F7F7']] },
   { id: 'kraft', name: 'Kertas kraft', tab: 'kertas', v: [['#8A6A44', '#E6CDAA'], ['#6E7F66', '#C9D4BD'], ['#8C6A74', '#DEC4CE'], ['#6A7A8C', '#C8D3DE']] },
   { id: 'lined', name: 'Kertas bergaris', tab: 'kertas', v: [['#E3A6B4', '#FFFDF8'], ['#9CC9E0', '#FFFDF8'], ['#BBA9E3', '#FFFDF8'], ['#A9D8BE', '#FFFDF8']] },
@@ -110,7 +110,7 @@ const DRAW = {
   },
   confetti(ctx, W, H, fg, bg, u) {
     ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
-    const cols = [fg, '#A9D8BE', '#BBA9E3', '#F5C3A0', '#9CC9E0', '#F2D98D'], R = rng(5);
+    const cols = [fg, '#A9D8BE', '#BBA9E3', '#F9D5DE', '#9CC9E0', '#F2D98D'], R = rng(5);
     const n = Math.round((W * H) / 3600 / (u * u));
     for (let i = 0; i < n; i++) {
       ctx.fillStyle = cols[i % cols.length]; const x = R() * W, y = R() * H, s = (5 + R() * 7) * u;
