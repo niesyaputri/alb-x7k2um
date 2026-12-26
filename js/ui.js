@@ -17,15 +17,23 @@ export function toast(msg, ms = 2400) {
 
 // Lembar bawah umum. Mengembalikan { root, close }
 export function sheet(html, { onClose, cls = '' } = {}) {
-  const root = el(`<div class="sheet-back"><div class="sheet ${cls}" role="dialog"><div class="sheet-grip"></div><div class="sheet-body">${html}</div></div></div>`);
+  const root = el(`<div class="sheet-back"><div class="sheet ${cls}" role="dialog"><div class="sheet-top"><div class="sheet-grip"></div><button class="sheet-x" aria-label="Tutup">${ic('x', 22)}</button></div><div class="sheet-body">${html}</div></div></div>`);
   document.body.appendChild(root);
   requestAnimationFrame(() => root.classList.add('on'));
+  let closed = false;
   const close = () => {
+    if (closed) return; closed = true;
     root.classList.remove('on');
     setTimeout(() => root.remove(), 220);
     if (onClose) onClose();
   };
-  root.addEventListener('click', (e) => { if (e.target === root) close(); });
+  root.addEventListener('click', (e) => { if (e.target === root || e.target.closest('.sheet-x')) close(); });
+  // geser ke bawah dari bagian atas untuk menutup
+  const top = root.querySelector('.sheet-top'), sh = root.querySelector('.sheet');
+  let y0 = null;
+  top.addEventListener('touchstart', (e) => { y0 = e.touches[0].clientY; }, { passive: true });
+  top.addEventListener('touchmove', (e) => { if (y0 === null) return; const dy = Math.max(0, e.touches[0].clientY - y0); sh.style.transition = 'none'; sh.style.transform = `translateY(${dy}px)`; }, { passive: true });
+  top.addEventListener('touchend', (e) => { if (y0 === null) return; const dy = e.changedTouches[0].clientY - y0; y0 = null; sh.style.transition = ''; sh.style.transform = ''; if (dy > 90) close(); });
   return { root, body: $('.sheet-body', root), close };
 }
 

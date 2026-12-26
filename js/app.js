@@ -125,7 +125,7 @@ function newAlbumSheet() {
     <h4>Ukuran halaman</h4><div class="chips">${Object.entries(SIZES).map(([k, v]) => `<button class="chip ${st.size === k ? 'on' : ''}" data-sz="${k}">${v.name}</button>`).join('')}</div>
     <div class="chips" style="margin-top:8px">${[['port', 'Potret'], ['land', 'Lanskap']].map(([k, n]) => `<button class="chip ${st.orient === k ? 'on' : ''}" data-or="${k}">${n}</button>`).join('')}</div>
     <h4>Tema</h4><div class="bgrid">${THEMES.map((t) => `<button class="bcard ${st.theme === t.id ? 'on' : ''}" data-th="${t.id}"><img src="${bgThumb(t.bg, 84, 112)}" alt=""><span>${t.name}</span></button>`).join('')}</div>
-    <button class="btn primary wide" data-create>Buat album</button>`;
+    <div class="sheet-foot"><button class="btn primary wide" data-create>Buat album</button></div>`;
   };
   draw();
   s.root.addEventListener('click', async (e) => {
@@ -378,7 +378,7 @@ function exportSheet(album, pages, only) {
     <h4>Format</h4>${segHtml([['pdf', 'PDF'], ['png', 'Gambar PNG']], st.fmt, 'fmt')}
     <h4>Kualitas</h4>${segHtml([['hemat', 'Hemat · untuk dibagikan'], ['tinggi', 'Tinggi · untuk dicetak']], st.q, 'q')}
     <label class="tog"><input type="checkbox" id="xm" ${st.margin ? 'checked' : ''}><span>Tambah margin aman untuk cetak</span></label>
-    <div id="xs"><button class="btn primary wide" data-make>Buat file</button></div>`;
+    <div id="xs" class="sheet-foot"><button class="btn primary wide" data-make>Buat file</button></div>`;
   };
   const segHtml = (items, cur, key) => `<div class="seg">${items.map(([k, l]) => `<button class="${k === cur ? 'on' : ''}" data-s="${key}" data-v="${k}">${l}</button>`).join('')}</div>`;
   draw();

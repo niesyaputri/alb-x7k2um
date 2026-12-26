@@ -87,7 +87,7 @@ function optionsSheet(items, settings, done) {
       ${tog('deco', st.deco, 'Stiker hiasan kecil')}
       <h4>Ukuran halaman</h4><div class="chips wrapc">${Object.entries(SIZES).map(([k, v]) => chip('sz', k, st.size === k, v.name)).join('')}${chip('or', 'port', st.orient === 'port', 'Potret')}${chip('or', 'land', st.orient === 'land', 'Lanskap')}</div>
       <p class="hint">Perkiraan: ${estimatePages(items, st)} halaman. Semua halaman tetap bisa diubah setelah jadi.</p>
-      <button class="btn primary wide" data-build>${ic('sparkle', 20)}<span>Buat album otomatis</span></button>`;
+      <div class="sheet-foot"><button class="btn primary wide" data-build>${ic('sparkle', 20)}<span>Buat album otomatis</span></button></div>`;
     $('.sheet', s.root).scrollTop = keepScroll;
   };
   draw();
